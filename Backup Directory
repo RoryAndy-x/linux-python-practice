@@ -1,0 +1,32 @@
+#!/bin/bash
+# Backup Script
+# Author: Rory Anderson
+# Created: May 31 2026
+# Purpose: Automated file backup with timestamps
+
+# Configuration
+SOURCE_DIR=~/Desktop/projects/linux_practice
+BACKUP_DIR=~/Desktop/backups
+TIMESTAMPS=$(date +"%Y-%m-%d_%H-%M-%S")
+BACKUP_NAME ="backup_$TIMESTAMP$"
+
+# Create backup directory if it doesn't exist
+mkdir -p $BACKUP_DIR
+
+# Perform the backup
+echo "Starting backup at $(date)"
+echo "Source: $SOURCE_DIR"
+echo "Destination: $BACKUP_DIR/$BACKUP_NAME"
+
+cp -r $SOURCE_DIR $BACKUP_DIR/$BACKUP_NAME
+
+# Verify backup worked
+if [ -d "$BACKUP_DIR/$BACKUP_NAME" ]; then
+    echo "Backup successful!"
+    echo "Files backed up:"
+    ls $BACKUP_DIR/$BACKUP_NAME
+else 
+    echo "Backup FAILED!"
+fi
+
+echo "Backup completed at $(date)"
